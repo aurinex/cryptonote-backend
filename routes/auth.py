@@ -6,6 +6,22 @@ import random
 
 router = APIRouter()
 
+@router.post("/auth/login")
+async def login(data: dict):
+    email = data.get("email")
+    if not email:
+        return {"error": "Email is required"}
+    user = await users_collection.find_one({"email": email})
+    if not user:
+        return {"error": "User not found"}
+    code = str(random.randint(100000, 999999))
+    await users_collection.update_one(
+        {"email": email},
+        {"$set": {"code": code}}
+    )
+    print("EMAIL CODE:", code)
+    return {"message": "Verification code sent", "code": code}
+
 @router.post("/auth/register")
 async def register(data: dict):
     email = data.get("email")
