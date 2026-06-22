@@ -36,7 +36,7 @@ async def register(data: dict):
             "created_at": datetime.utcnow()
         })
     print("EMAIL CODE:", code)
-    return {"message": "Verification code sent"}
+    return {"message": "Verification code sent", "code": code}
 
 @router.post("/auth/verify")
 async def verify(data: dict):

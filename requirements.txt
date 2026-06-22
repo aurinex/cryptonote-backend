@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+
+motor
+pymongo
+
+pydantic
+
+python-multipart
+
+python-docx
+pypdf
+mammoth
